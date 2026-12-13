@@ -1,0 +1,381 @@
+{
+  "experimentVersion": 1,
+  "node": "v24.22.3",
+  "modelVersion": "1.0.3",
+  "modelSha256": "4c304ba1a797acedd813c5306edbcbb2ccf7250cb6dc12acfe7438b4c759b04a",
+  "description": "Deterministic operation counts, no elapsed-time measurements. Inputs use abstract graph G1 and synthetic right/down grids.",
+  "edgeInspection": "One edge record examined in the inner neighbour/relaxation loop of a chosen vertex, including records rejected by the scan. Separate one-time search setup reads are excluded, as are request filtering, vertex selection, heap maintenance and route reconstruction.",
+  "tiePolicy": "Strict improvement only; compare vertices of equal cost by first appearance in the filtered edge list. Oracle accepts any path of minimal cost. Original and indexed outputs, including diagnostic text, also matched for every enumerated case.",
+  "trits": [
+    "absent",
+    "complete",
+    "unknown severity"
+  ],
+  "columns": [
+    "AB",
+    "BE",
+    "AC",
+    "CD",
+    "DE",
+    "BD",
+    "CE"
+  ],
+  "matrix": {
+    "networks": 2187,
+    "checks": 4374,
+    "countsByClass": {
+      "3": {
+        "unreachable": 735,
+        "route": 363,
+        "clarify": 1089
+      },
+      "8": {
+        "unreachable": 467,
+        "route": 551,
+        "clarify": 1169
+      }
+    }
+  },
+  "tieTests": {
+    "permutationsPerObjective": 5040,
+    "checks": 30240,
+    "results": {
+      "base": {
+        "3": {
+          "ACDE": 5040
+        },
+        "8": {
+          "ABE": 5040
+        }
+      },
+      "length": {
+        "3": {
+          "ACE": 3024,
+          "ABDE": 2016
+        },
+        "8": {
+          "ABE": 5040
+        }
+      },
+      "threshold": {
+        "3": {
+          "ABDE": 5040
+        },
+        "8": {
+          "ABE": 5040
+        }
+      }
+    }
+  },
+  "trace": {
+    "3": {
+      "route": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "score": 8,
+      "steps": [
+        {
+          "vertex": "A",
+          "distance": 0,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": null,
+            "E": null
+          },
+          "updates": [
+            {
+              "edge": "AB",
+              "old": null,
+              "value": 2
+            },
+            {
+              "edge": "AC",
+              "old": null,
+              "value": 3
+            }
+          ]
+        },
+        {
+          "vertex": "B",
+          "distance": 2,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": 6,
+            "E": null
+          },
+          "updates": [
+            {
+              "edge": "BD",
+              "old": null,
+              "value": 6
+            }
+          ]
+        },
+        {
+          "vertex": "C",
+          "distance": 3,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": 5,
+            "E": 10
+          },
+          "updates": [
+            {
+              "edge": "CD",
+              "old": 6,
+              "value": 5
+            },
+            {
+              "edge": "CE",
+              "old": null,
+              "value": 10
+            }
+          ]
+        },
+        {
+          "vertex": "D",
+          "distance": 5,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": 5,
+            "E": 8
+          },
+          "updates": [
+            {
+              "edge": "DE",
+              "old": 10,
+              "value": 8
+            }
+          ]
+        },
+        {
+          "vertex": "E",
+          "distance": 8,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": 5,
+            "E": 8
+          },
+          "updates": []
+        }
+      ]
+    },
+    "8": {
+      "route": [
+        "A",
+        "B",
+        "E"
+      ],
+      "score": 4,
+      "steps": [
+        {
+          "vertex": "A",
+          "distance": 0,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": null,
+            "E": null
+          },
+          "updates": [
+            {
+              "edge": "AB",
+              "old": null,
+              "value": 2
+            },
+            {
+              "edge": "AC",
+              "old": null,
+              "value": 3
+            }
+          ]
+        },
+        {
+          "vertex": "B",
+          "distance": 2,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": 6,
+            "E": 4
+          },
+          "updates": [
+            {
+              "edge": "BE",
+              "old": null,
+              "value": 4
+            },
+            {
+              "edge": "BD",
+              "old": null,
+              "value": 6
+            }
+          ]
+        },
+        {
+          "vertex": "C",
+          "distance": 3,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": 5,
+            "E": 4
+          },
+          "updates": [
+            {
+              "edge": "CD",
+              "old": 6,
+              "value": 5
+            }
+          ]
+        },
+        {
+          "vertex": "E",
+          "distance": 4,
+          "labelsAfter": {
+            "A": 0,
+            "B": 2,
+            "C": 3,
+            "D": 5,
+            "E": 4
+          },
+          "updates": []
+        }
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "name": "ABDE",
+      "normalizedLength": 4,
+      "normalizedTime": 4,
+      "normalizedRisk": 14,
+      "intercept": 4,
+      "slope": 10
+    },
+    {
+      "name": "ACDE",
+      "normalizedLength": 5,
+      "normalizedTime": 5,
+      "normalizedRisk": 11,
+      "intercept": 5,
+      "slope": 6
+    },
+    {
+      "name": "ACE",
+      "normalizedLength": 4,
+      "normalizedTime": 4,
+      "normalizedRisk": 16,
+      "intercept": 4,
+      "slope": 12
+    }
+  ],
+  "grids": [
+    {
+      "side": 8,
+      "nodes": 64,
+      "edges": 112,
+      "score": 14,
+      "scan": {
+        "searches": 1,
+        "setupEdgeReads": 112,
+        "edgeInspections": 7056,
+        "verticesExpanded": 63
+      },
+      "heap": {
+        "searches": 1,
+        "setupEdgeReads": 112,
+        "edgeInspections": 112,
+        "verticesExpanded": 63
+      }
+    },
+    {
+      "side": 16,
+      "nodes": 256,
+      "edges": 480,
+      "score": 30,
+      "scan": {
+        "searches": 1,
+        "setupEdgeReads": 480,
+        "edgeInspections": 122400,
+        "verticesExpanded": 255
+      },
+      "heap": {
+        "searches": 1,
+        "setupEdgeReads": 480,
+        "edgeInspections": 480,
+        "verticesExpanded": 255
+      }
+    },
+    {
+      "side": 24,
+      "nodes": 576,
+      "edges": 1104,
+      "score": 46,
+      "scan": {
+        "searches": 1,
+        "setupEdgeReads": 1104,
+        "edgeInspections": 634800,
+        "verticesExpanded": 575
+      },
+      "heap": {
+        "searches": 1,
+        "setupEdgeReads": 1104,
+        "edgeInspections": 1104,
+        "verticesExpanded": 575
+      }
+    },
+    {
+      "side": 32,
+      "nodes": 1024,
+      "edges": 1984,
+      "score": 62,
+      "scan": {
+        "searches": 1,
+        "setupEdgeReads": 1984,
+        "edgeInspections": 2029632,
+        "verticesExpanded": 1023
+      },
+      "heap": {
+        "searches": 1,
+        "setupEdgeReads": 1984,
+        "edgeInspections": 1984,
+        "verticesExpanded": 1023
+      }
+    },
+    {
+      "side": 40,
+      "nodes": 1600,
+      "edges": 3120,
+      "score": 78,
+      "scan": {
+        "searches": 1,
+        "setupEdgeReads": 3120,
+        "edgeInspections": 4988880,
+        "verticesExpanded": 1599
+      },
+      "heap": {
+        "searches": 1,
+        "setupEdgeReads": 3120,
+        "edgeInspections": 3120,
+        "verticesExpanded": 1599
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+TAP version 13
+# Subtest: directory entry F-01 determines the permitted route
+ok 1 - directory entry F-01 determines the permitted route
+  ---
+  duration_ms: 1.488708
+  type: 'test'
+  ...
+# Subtest: directory entry O-02 determines the permitted route
+ok 2 - directory entry O-02 determines the permitted route
+  ---
+  duration_ms: 0.142916
+  type: 'test'
+  ...
+# Subtest: removing the other approaches to E leaves no path for class 3
+ok 3 - removing the other approaches to E leaves no path for class 3
+  ---
+  duration_ms: 0.090083
+  type: 'test'
+  ...
+# Subtest: a closure is applied to the network before the search
+ok 4 - a closure is applied to the network before the search
+  ---
+  duration_ms: 0.072166
+  type: 'test'
+  ...
+# Subtest: manual values accept a decimal comma and reject incomplete requests
+ok 5 - manual values accept a decimal comma and reject incomplete requests
+  ---
+  duration_ms: 0.176
+  type: 'test'
+  ...
+# Subtest: the length-only minimum is 40 km for paint and 20 km for cleaner
+ok 6 - the length-only minimum is 40 km for paint and 20 km for cleaner
+  ---
+  duration_ms: 0.244333
+  type: 'test'
+  ...
+# Subtest: changing risk priority changes the paint route and preserves the cleaner route
+ok 7 - changing risk priority changes the paint route and preserves the cleaner route
+  ---
+  duration_ms: 0.129333
+  type: 'test'
+  ...
+# Subtest: an edge with unknown consequences is excluded even if it carries an old weight
+ok 8 - an edge with unknown consequences is excluded even if it carries an old weight
+  ---
+  duration_ms: 0.080292
+  type: 'test'
+  ...
+# Subtest: missing risk on the only permitted approach requests data, a forbidden approach stays unreachable
+ok 9 - missing risk on the only permitted approach requests data, a forbidden approach stays unreachable
+  ---
+  duration_ms: 0.89375
+  type: 'test'
+  ...
+# Subtest: a missing class rule on B–E is never interpreted as permission
+ok 10 - a missing class rule on B–E is never interpreted as permission
+  ---
+  duration_ms: 0.228
+  type: 'test'
+  ...
+# Subtest: valid zero risk is accepted and incomplete edges outside any path do not imply missing data
+ok 11 - valid zero risk is accepted and incomplete edges outside any path do not imply missing data
+  ---
+  duration_ms: 0.064125
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.766541
+# start of coverage report
+# -----------------------------------------------------------
+# file       | line % | branch % | funcs % | uncovered lines
+# -----------------------------------------------------------
+# prototype  |        |          |         | 
+#  model.js  |  98.64 |    93.59 |  100.00 | 83-84
+# -----------------------------------------------------------
+# all files  |  98.64 |    93.59 |  100.00 | 
+# -----------------------------------------------------------
+# end of coverage report

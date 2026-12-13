@@ -1,0 +1,130 @@
+{
+  "modelVersion": "1.0.3",
+  "date": "2026-11-30T16:29:21.641Z",
+  "browser": "158.0.8127.88",
+  "playwright": "1.62.1",
+  "urlScheme": "file",
+  "offline": true,
+  "sources": {
+    "index.html": "7e7742785fec361f6ad6002bff8c86048afdc172a37545223e56989636b53118",
+    "styles.css": "ad7a2f4613cca619c831679f1b30ba95a811080b5928faa6e9623f8b14f640e4",
+    "model.js": "4c304ba1a797acedd813c5306edbcbb2ccf7250cb6dc12acfe7438b4c759b04a",
+    "app.js": "98fa3ca74a397a9a3cec7f464d8109aec213a3bf7a53c1c7f68394c2d93f3f8b",
+    "evidence/check-history.cjs": "4ef809242680aadbf194a57b42b9116a40ff43341f747ca9bbab7df6fd016988"
+  },
+  "checks": [
+    {
+      "scenario": "graph",
+      "writer": "1.0.2",
+      "active": {
+        "graph": "G2",
+        "paint": {
+          "id": "F-01",
+          "name": "Фарба Ф-01",
+          "hazardClass": 3
+        }
+      },
+      "reopened": {
+        "count": 1,
+        "cargo": "Фарба Ф-01",
+        "cargoId": "F-01",
+        "hazard": "3",
+        "volume": "100",
+        "packaging": "Каністри",
+        "graph": "Граф G1 · ребер 7",
+        "path": "A → C → D → E",
+        "score": "8",
+        "explanation": "Ділянку B–E виключено для класу 3. Сума ваг 3 + 2 + 3 = 8.",
+        "saved": true
+      },
+      "newRequest": {
+        "count": 2,
+        "cargo": "Фарба Ф-01",
+        "cargoId": "F-01",
+        "hazard": "3",
+        "volume": "101",
+        "packaging": "Каністри",
+        "graph": "Граф G2 · ребер 7",
+        "path": "A → B → E",
+        "score": "4",
+        "explanation": "Ділянку B–E допущено для класу 3. Сума ваг 2 + 2 = 4.",
+        "saved": true
+      },
+      "originalBytesUnchanged": true
+    },
+    {
+      "scenario": "retired",
+      "writer": "1.0.2",
+      "active": {
+        "graph": "G1",
+        "paint": null
+      },
+      "reopened": {
+        "count": 1,
+        "cargo": "Фарба Ф-01",
+        "cargoId": "F-01",
+        "hazard": "3",
+        "volume": "100",
+        "packaging": "Каністри",
+        "graph": "Граф G1 · ребер 7",
+        "path": "A → C → D → E",
+        "score": "8",
+        "explanation": "Ділянку B–E виключено для класу 3. Сума ваг 3 + 2 + 3 = 8.",
+        "saved": true
+      },
+      "newRequest": {
+        "count": 2,
+        "cargo": "Очищувач О-02",
+        "cargoId": "O-02",
+        "hazard": "8",
+        "volume": "101",
+        "packaging": "Каністри",
+        "graph": "Граф G1 · ребер 7",
+        "path": "A → B → E",
+        "score": "4",
+        "explanation": "Ділянку B–E допущено для класу 8. Сума ваг 2 + 2 = 4.",
+        "saved": true
+      },
+      "originalBytesUnchanged": true
+    },
+    {
+      "scenario": "reclassified",
+      "writer": "1.0.2",
+      "active": {
+        "graph": "G1",
+        "paint": {
+          "id": "F-01",
+          "name": "Оновлена позиція",
+          "hazardClass": 8
+        }
+      },
+      "reopened": {
+        "count": 1,
+        "cargo": "Фарба Ф-01",
+        "cargoId": "F-01",
+        "hazard": "3",
+        "volume": "100",
+        "packaging": "Каністри",
+        "graph": "Граф G1 · ребер 7",
+        "path": "A → C → D → E",
+        "score": "8",
+        "explanation": "Ділянку B–E виключено для класу 3. Сума ваг 3 + 2 + 3 = 8.",
+        "saved": true
+      },
+      "newRequest": {
+        "count": 2,
+        "cargo": "Оновлена позиція",
+        "cargoId": "F-01",
+        "hazard": "8",
+        "volume": "101",
+        "packaging": "Каністри",
+        "graph": "Граф G1 · ребер 7",
+        "path": "A → B → E",
+        "score": "4",
+        "explanation": "Ділянку B–E допущено для класу 8. Сума ваг 2 + 2 = 4.",
+        "saved": true
+      },
+      "originalBytesUnchanged": true
+    }
+  ]
+}

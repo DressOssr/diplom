@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявки на перевезення · Диспетчерська</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="wrap bar-inner">
+      <span class="brand"><i class="brand-mark" aria-hidden="true"></i>Диспетчерська</span>
+      <span class="version">Локальний прототип <b id="version"></b></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-heading">
+      <div><h1>Заявки на перевезення</h1><p>Планування маршруту небезпечного вантажу на навчальному графі.</p></div>
+      <button class="secondary" id="new-request" type="button"><span aria-hidden="true">＋</span> Нова заявка</button>
+    </div>
+
+    <div class="workspace">
+      <section class="card form-card" aria-labelledby="form-title">
+        <header class="section-heading"><h2 id="form-title" tabindex="-1">Параметри заявки</h2><span class="state" id="form-state">Чернетка</span></header>
+        <form id="request-form">
+          <div class="field">
+            <label for="cargo">Вантаж</label>
+            <select id="cargo" name="cargo" required><option value="">Оберіть із довідника</option></select>
+          </div>
+          <div class="field">
+            <label for="hazard">Клас небезпеки <span class="field-note">із довідника</span></label>
+            <input id="hazard" name="hazard" readonly placeholder="—">
+          </div>
+          <div class="field">
+            <label for="volume">Об’єм партії</label>
+            <div class="input-unit"><input id="volume" name="volume" required inputmode="decimal" placeholder="100" autocomplete="off" aria-describedby="volume-unit"><span id="volume-unit">л</span></div>
+          </div>
+          <div class="field">
+            <label for="packaging">Тип пакування</label>
+            <input id="packaging" name="packaging" required placeholder="Наприклад, каністри" autocomplete="off">
+          </div>
+          <p class="error" id="form-error" role="alert" hidden></p>
+          <button class="primary" id="calculate" type="submit">Зберегти й розрахувати <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="card route-card" aria-labelledby="route-title">
+        <header class="section-heading"><h2 id="route-title">Маршрут A → E</h2><span class="graph-version" id="graph-version"></span></header>
+        <div class="network">
+          <canvas id="network" role="img" aria-label="Контрольний граф із п’яти вершин і семи напрямлених ребер"></canvas>
+          <div class="legend"><span><i class="line used"></i>Обраний шлях</span><span><i class="line"></i>Інша ділянка</span><span><i class="line blocked"></i>Виключено</span></div>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <div class="result-line">
+            <div><span class="label">Обраний маршрут</span><strong id="route-path">Очікує розрахунку</strong></div>
+            <div class="score-box"><span class="label">Зважена оцінка W</span><strong id="score">—</strong></div>
+          </div>
+          <dl class="metrics">
+            <div><dt>Відстань</dt><dd><b id="km">—</b> км</dd></div>
+            <div><dt>Тривалість</dt><dd><b id="minutes">—</b> хв</dd></div>
+            <div><dt>Оцінка ризику</dt><dd><b id="risk">—</b> бала</dd></div>
+          </dl>
+          <p class="decision" id="decision">Після розрахунку тут з’явиться рішення щодо ділянки B–E.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card journal" aria-labelledby="journal-title">
+      <header class="section-heading"><h2 id="journal-title">Журнал заявок</h2><span id="count" class="count">0</span></header>
+      <p id="empty-history">Збережені заявки з’являться тут після розрахунку.</p>
+      <div class="table-scroll" id="history-table" hidden>
+        <table><thead><tr><th scope="col">Вантаж</th><th scope="col">Клас</th><th scope="col">Партія</th><th scope="col">Маршрут</th><th scope="col">Оцінка W</th></tr></thead><tbody id="history"></tbody></table>
+      </div>
+      <p id="storage-error" class="error" role="alert" hidden></p>
+    </section>
+    <footer>Заявки зберігаються у цьому браузері. Довідник, обмеження та ваги ребер задано для контрольного прикладу.</footer>
+    <noscript>Для розрахунку маршруту в браузері має бути ввімкнено JavaScript.</noscript>
+  </main>
+</body>
+</html>

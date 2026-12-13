@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-11-26T23:27:02.846Z",
+  "timeZone": "Europe/Vienna",
+  "browser": "Google Chrome 158.0.8127.88",
+  "platform": "darwin arm64",
+  "entry": "http://127.0.0.1:4173/",
+  "version": "v1.0.0",
+  "graph": "Граф G1 · 7 ділянок",
+  "sources": {
+    "index.html": "bcf5cbea7774a5c6d7286dfa6f9c364fd508c165a819c3069e55a4d664aa656c",
+    "model.js": "d6b6a06f1ec343ad22cd81ef64d09ca130728b7124d847a6c8a30f2ce01ead28",
+    "app.js": "2758387b9e63c877e359a128ce26a63f8bdc83ca27cde2461f6963ae69ecf567",
+    "styles.css": "05379fcf04c80a7940598456494a4f6e8572d39441ce203e8e58972d266865a9"
+  },
+  "formSubmissions": [
+    {
+      "cargo": "Фарба Ф-01",
+      "hazard": "3",
+      "volume": "100",
+      "packaging": "Каністри",
+      "route": "A → C → D → E",
+      "score": "8",
+      "km": "50",
+      "minutes": "50",
+      "risk": "0,011",
+      "access": "false",
+      "explanation": "Ділянку B–E виключено для класу 3. Сума ваг 3 + 2 + 3 = 8.",
+      "state": "Збережено"
+    },
+    {
+      "cargo": "Очищувач О-02",
+      "hazard": "8",
+      "volume": "100",
+      "packaging": "Каністри",
+      "route": "A → B → E",
+      "score": "4",
+      "km": "20",
+      "minutes": "20",
+      "risk": "0,006",
+      "access": "true",
+      "explanation": "Ділянку B–E допущено для класу 8. Сума ваг 2 + 2 = 4.",
+      "state": "Збережено"
+    }
+  ],
+  "reopenedAfterReload": [
+    {
+      "cargo": "Фарба Ф-01",
+      "hazard": "3",
+      "volume": "100",
+      "packaging": "Каністри",
+      "route": "A → C → D → E",
+      "score": "8",
+      "km": "50",
+      "minutes": "50",
+      "risk": "0,011",
+      "access": "false",
+      "explanation": "Ділянку B–E виключено для класу 3. Сума ваг 3 + 2 + 3 = 8.",
+      "state": "Збережено"
+    },
+    {
+      "cargo": "Очищувач О-02",
+      "hazard": "8",
+      "volume": "100",
+      "packaging": "Каністри",
+      "route": "A → B → E",
+      "score": "4",
+      "km": "20",
+      "minutes": "20",
+      "risk": "0,006",
+      "access": "true",
+      "explanation": "Ділянку B–E допущено для класу 8. Сума ваг 2 + 2 = 4.",
+      "state": "Збережено"
+    }
+  ],
+  "checkedAtLocal": "2026-11-27T00:27:02.846+01:00",
+  "automation": "Playwright",
+  "screenshots": {
+    "Фарба Ф-01": "paint.png",
+    "Очищувач О-02": "cleaner.png"
+  }
+}

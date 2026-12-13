@@ -1,0 +1,69 @@
+{
+  "requestSchemes": [
+    "file"
+  ],
+  "baseline": [
+    {
+      "hazard": "3",
+      "volume": "100",
+      "packaging": "Каністри",
+      "route-path": "A → C → D → E",
+      "score": "8",
+      "km": "50",
+      "minutes": "50",
+      "risk": "0,011",
+      "decision": "Ділянку B–E виключено для класу 3. Сума ваг 3 + 2 + 3 = 8."
+    },
+    {
+      "hazard": "8",
+      "volume": "100",
+      "packaging": "Каністри",
+      "route-path": "A → B → E",
+      "score": "4",
+      "km": "20",
+      "minutes": "20",
+      "risk": "0,006",
+      "decision": "Ділянку B–E допущено для класу 8. Сума ваг 2 + 2 = 4."
+    }
+  ],
+  "zero": {
+    "path": "Очікує розрахунку",
+    "score": "—",
+    "explanation": "Після розрахунку тут з’явиться рішення щодо ділянки B–E.",
+    "error": "Введіть об’єм партії в літрах, більший за нуль.",
+    "count": "0",
+    "focus": "calculate"
+  },
+  "blank": {
+    "path": "Очікує розрахунку",
+    "score": "—",
+    "explanation": "Після розрахунку тут з’явиться рішення щодо ділянки B–E.",
+    "error": "",
+    "count": "0",
+    "focus": "packaging"
+  },
+  "corrected": {
+    "path": "A → C → D → E",
+    "score": "8",
+    "explanation": "Ділянку B–E виключено для класу 3. Сума ваг 3 + 2 + 3 = 8.",
+    "error": "",
+    "count": "1",
+    "focus": "calculate"
+  },
+  "removed": {
+    "path": "A → C → D → E",
+    "score": "8",
+    "explanation": "Ділянку B–E виключено для класу 8. Сума ваг 3 + 2 + 3 = 8.",
+    "error": "",
+    "count": "3",
+    "focus": "calculate"
+  },
+  "removedAndMissing": {
+    "path": "A → B → D → E",
+    "score": "9",
+    "explanation": "Ділянку B–E виключено для класу 8. Сума ваг 2 + 4 + 3 = 9.",
+    "error": "",
+    "count": "4",
+    "focus": "calculate"
+  }
+}
