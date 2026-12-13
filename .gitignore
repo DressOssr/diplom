@@ -5,3 +5,10 @@ repeat-*.json
 repeat-*.tap
 recalculated.json
 regenerated-figures/
+dist/
+coverage/
+playwright-report/
+test-results/
+.idea/
+*.tsbuildinfo
+.env*

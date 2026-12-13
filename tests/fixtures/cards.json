@@ -1,0 +1,191 @@
+[
+  {
+    "version": "1.0.1",
+    "graphVersion": "G1",
+    "cargoId": "F-01",
+    "cargoName": "Фарба Ф-01",
+    "hazardClass": 3,
+    "volume": 100,
+    "packaging": "Каністри",
+    "beAllowed": false,
+    "route": {
+      "nodes": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "weights": [
+        3,
+        2,
+        3
+      ],
+      "score": 8,
+      "km": 50,
+      "minutes": 50,
+      "risk": 0.011
+    },
+    "id": "fixture-0",
+    "createdAt": "2026-01-01T09:00:00.000Z"
+  },
+  {
+    "version": "1.0.2",
+    "graphVersion": "G1",
+    "cargoId": "F-01",
+    "cargoName": "Фарба Ф-01",
+    "hazardClass": 3,
+    "volume": 100,
+    "packaging": "Каністри",
+    "beAllowed": false,
+    "graphSnapshot": [
+      {
+        "from": "A",
+        "to": "B",
+        "weight": 2,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "B",
+        "to": "E",
+        "weight": 2,
+        "access": false,
+        "complete": true
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "weight": 3,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "weight": 2,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "weight": 3,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "weight": 4,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "C",
+        "to": "E",
+        "weight": 7,
+        "access": true,
+        "complete": true
+      }
+    ],
+    "route": {
+      "nodes": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "weights": [
+        3,
+        2,
+        3
+      ],
+      "score": 8,
+      "km": 50,
+      "minutes": 50,
+      "risk": 0.011
+    },
+    "id": "fixture-1",
+    "createdAt": "2026-01-02T09:00:00.000Z"
+  },
+  {
+    "version": "1.0.3",
+    "graphVersion": "G1",
+    "cargoId": "F-01",
+    "cargoName": "Фарба Ф-01",
+    "hazardClass": 3,
+    "volume": 100,
+    "packaging": "Каністри",
+    "beAllowed": false,
+    "graphSnapshot": [
+      {
+        "from": "A",
+        "to": "B",
+        "weight": 2,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "B",
+        "to": "E",
+        "weight": 2,
+        "access": false,
+        "complete": true
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "weight": 3,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "weight": 2,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "D",
+        "to": "E",
+        "weight": 3,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "B",
+        "to": "D",
+        "weight": 4,
+        "access": true,
+        "complete": true
+      },
+      {
+        "from": "C",
+        "to": "E",
+        "weight": 7,
+        "access": true,
+        "complete": true
+      }
+    ],
+    "route": {
+      "nodes": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "weights": [
+        3,
+        2,
+        3
+      ],
+      "score": 8,
+      "km": 50,
+      "minutes": 50,
+      "risk": 0.011
+    },
+    "id": "fixture-2",
+    "createdAt": "2026-01-03T09:00:00.000Z"
+  }
+]
