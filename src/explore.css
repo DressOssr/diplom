@@ -1,0 +1,122 @@
+/* Scenario selection and direct editing on the route diagram. */
+.graph-head { padding-block: 17px 14px; min-height: 65px }
+.graph-tools, .scenarios, .edit-hint, .segment-summary, .segment-controls, .severity, .step-track,
+.walk-buttons, .step-labels > div, .updates { display: flex; align-items: center }
+.graph-tools { gap: 9px; flex-shrink: 0 }
+.walk { height: 35px; padding: 0 13px; font-size: 13px; border-radius: 8px; background: var(--mint); color: #00634c }
+.walk:hover { background: #d3f0e2 }
+.walk:disabled, .walk-buttons button:disabled { opacity: .46; cursor: default }
+.scenarios {
+  margin: 0 var(--pad) 14px; padding: 4px; background: #f0f4f6; border-radius: 11px; gap: 3px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.scenarios button { min-height: 33px; border-radius: 8px; font-size: 13px; color: #526671; font-weight: 680; gap: 7px }
+.scenarios button:hover { background: #ffffff9e; color: var(--ink) }
+.scenarios button[aria-pressed=true] {
+  background: white; color: var(--green); box-shadow: 0 1px 5px #253d4921,0 0 0 1px #182f3b07; font-weight: 800
+}
+.scenarios button[aria-pressed=true]:nth-child(3) { color: #97500d }
+.scenarios button[aria-pressed=true]:nth-child(4) { color: #b13d2b }
+.edge-line, .edge-chip { cursor: pointer; outline: none; user-select: none }
+.edge-line:hover path:last-child { stroke-width: 6px }
+.focus-ring { fill: none; stroke: transparent; stroke-width: 2 }
+.edge-chip:is(:hover, :focus-visible, [aria-pressed=true]) .focus-ring { stroke: #137bca; fill: #bde8ff55 }
+.route .network { padding: 3px 4px 11px }
+.route .network-svg { max-height: 233px }
+.edit-hint { gap: 6px; justify-content: center; padding: 10px 12px 0; color: #5b717d; font-size: 12px; text-align: center }
+.edit-hint svg { flex: none; color: var(--green) }
+.route .result { padding-block: 13px 18px }
+.route .stats { margin-block: 14px 16px }
+#difference { margin-top: 5px; font-size: 13px; color: #506773 }
+#difference b { font-weight: 750; white-space: nowrap }
+.segment-panel { padding: 10px var(--pad) 14px; background: #f2f8fc; border-bottom: 1px solid #dfeaf1 }
+.segment-panel .icon-btn { background: transparent; color: #354e61; width: 27px; height: 27px }
+.segment-panel .icon-btn:hover { background: #dbeaf3 }
+.segment-summary { flex-wrap: wrap; font-size: 13px; gap: 4px 12px; color: #405563 }
+.segment-summary strong { font-size: 17px; color: #17588c }
+.class-exclusion { color: #ac3724; font-weight: 750 }
+.segment-controls { margin-top: 7px; gap: 20px }
+.segment-controls select { flex: 0 1 184px; height: 37px; font-size: 13px }
+.severity { gap: 10px; flex: 1; min-width: 0; font-size: 13px; font-weight: 700 }
+.severity b { text-align: center; color: #1a5d90; min-width: 37px; background: #dceefc; border-radius: 8px; padding: 3px 6px }
+.severity input[type=range] {
+  flex: 1; width: 100%; margin: 0; padding: 0; height: 29px; accent-color: #1975b6;
+  cursor: pointer; border: 0; background: none; box-shadow: none;
+}
+.severity input:focus-visible { outline: 2px solid #1975b6 }
+.severity input:disabled { cursor: default }
+
+/* Search playback. */
+dialog.wide { width: min(736px,94vw); max-height: 95dvh }
+.wide .network { border: 1px solid var(--border); border-radius: 12px; padding: 3px 5px 13px }
+.wide .network-svg { max-height: min(237px, 30dvh) }
+.step-track { gap: 10px; margin: 13px 0 16px }
+.step-track span { font-size: 14px; font-weight: 700; color: #526672; margin-right: auto }
+.step-track button {
+  height: 33px; width: 33px; border-radius: 50%; color: #526572;
+  border: 1px solid #d6e0e5; background: #fff; font-weight: 800;
+}
+.step-track button:hover { border-color: var(--green) }
+.step-track .past, .step-labels .past { background: #e7f6f0; color: #00654f; border-color: #cde9df }
+.step-track [aria-current=step] { background: var(--green); color: white; border-color: transparent }
+.dot { height: 10px; width: 10px; border-radius: 50%; background: var(--green) }
+.dot.current { background: #ffce6b; border: 1px solid #c17806 }
+.step-labels { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 9px; margin: 16px 0 }
+.step-labels > div {
+  padding: 9px 13px; background: #f5f7f8; color: #435c6a; justify-content: space-between;
+  border-radius: 9px; font-size: 15px; border: 1px solid #e8edef; font-weight: 730;
+}
+.step-labels b { font-size: 17px; font-weight: 800; overflow-wrap: anywhere }
+.step-labels > .current { background: #fff5dc; border-color: #f5cf7c; color: #764e08 }
+.step-detail { min-height: 73px; font-size: 15px; padding-block: 1px 8px }
+.step-detail strong { font-weight: 770 }
+.step-detail p { font-size: 14px; margin-top: 6px; color: #526572 }
+.updates { gap: 8px; flex-wrap: wrap; font-size: 14px; color: #506974; margin-top: 7px }
+.updates span { padding: 3px 9px; border-radius: 7px; background: #edf5f5 }
+.updates b { color: var(--green); margin-left: 5px }
+.walk-buttons { justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border) }
+.walk-buttons .plain { min-height: 36px }
+.walk-buttons .primary { min-width: 148px }
+@media (prefers-reduced-motion: no-preference) {
+  .flow { stroke-dasharray: 14 7; animation: edge-flow .75s linear infinite }
+  @keyframes edge-flow { to { stroke-dashoffset: -21 } }
+  .vertex, .edge-line path { transition: fill .2s, stroke .2s, stroke-width .15s }
+}
+@media (min-width: 931px) and (max-width: 1050px) {
+  .graph-head h2 { font-size: 17px; gap: 5px }
+  .graph-tools .plain { padding-inline: 8px; font-size: 12px; gap: 5px }
+  .scenarios button { gap: 4px; font-size: 12px }
+}
+@media (max-width: 640px) {
+  .graph-head { flex-wrap: wrap; gap: 12px }
+  .graph-tools { flex-grow: 1; justify-content: flex-end }
+  .graph-tools .plain { padding-inline: 9px; font-size: 12px }
+  .scenarios { grid-template-columns: repeat(2,1fr) }
+  .scenarios button { font-size: 12px; min-height: 35px }
+  .segment-controls { flex-direction: column; align-items: stretch; gap: 8px }
+  .segment-controls select { flex: auto }
+  .segment-summary { font-size: 12px; column-gap: 9px }
+  .step-track { gap: 6px }
+  .step-track button { width: 30px; height: 30px; font-size: 13px }
+  .step-track span { font-size: 13px }
+  .step-labels { gap: 5px; margin: 12px 0 }
+  .step-labels > div { flex-direction: column; font-size: 12px; padding: 4px 3px }
+  .step-labels b { font-size: 16px }
+  .step-detail { font-size: 13px; min-height: 85px }
+  .step-detail p, .updates { font-size: 12px }
+  .walk-buttons .plain { font-size: 12px; gap: 2px }
+  .walk-buttons .primary { min-width: 112px; padding-inline: 9px; height: 39px; font-size: 13px; gap: 4px }
+}
+@media (max-width: 550px) {
+  .graph-tools { justify-content: stretch }
+  .graph-tools .plain { flex: auto }
+  .route .network { padding: 3px 0 11px }
+  .edit-hint { font-size: 11px }
+  .step-detail { min-height: 100px }
+}
+@media (max-width: 370px) {
+  .graph-tools { gap: 4px }
+  .graph-tools .plain { padding-inline: 6px; font-size: 11.5px }
+  .step-track { gap: 4px }
+  .step-track button { width: 28px; height: 28px }
+}
