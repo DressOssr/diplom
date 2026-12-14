@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { calculate, graph, routeSchema, segmentSchema, snapshotEdge, type Segment } from './routing.ts'
+import { calculate, graph, routeSchema, sameNetwork, segmentSchema, snapshotEdge, type Segment } from './routing.ts'
 
-export const version = '2.0.0'
+export const version = '2.1.0'
 export const prefix = 'diploma.route-request.v1.'
 export const catalog = [
   { id: 'F-01', name: 'Фарба Ф-01', hazardClass: 3 },
@@ -27,7 +27,7 @@ const cardSchema = z.object({
 }).refine(card => {
   const edges = card.graphSnapshot
   if (!edges) return ['1.0.0', '1.0.1'].includes(card.version)
-  if (card.version === version && (!card.network || card.network.length !== graph.length ||
+  if ((card.version === version || card.version === '2.0.0') && (!card.network || card.network.length !== graph.length ||
       card.network.some((e, i) => e.from !== graph[i].from || e.to !== graph[i].to))) return false
   // Check against the original snapshot, never against today's catalog or permissions.
   const path = card.route
@@ -37,12 +37,7 @@ const cardSchema = z.object({
 export type Card = z.infer<typeof cardSchema>
 
 export function isDefault(network: readonly Segment[]) {
-  return network.length === graph.length && network.every((e, i) => {
-    const original = graph[i]
-    return e.from === original.from && e.to === original.to && !e.closed &&
-      e.km === original.km && e.minutes === original.minutes && e.severity === original.severity &&
-      e.blockedClass === original.blockedClass && e.requiresClassRule === original.requiresClassRule
-  })
+  return sameNetwork(network, graph)
 }
 
 export function makeRecord(draft: Draft, network: readonly Segment[]): Card | null {

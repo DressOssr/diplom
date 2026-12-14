@@ -20,6 +20,15 @@ export const graph: readonly Segment[] = [
   { from: 'C', to: 'E', km: 20, minutes: 20, severity: 12 },
 ]
 
+export function sameNetwork(network: readonly Segment[], reference: readonly Segment[]) {
+  return network.length === reference.length && network.every((e, i) => {
+    const other = reference[i]
+    return e.from === other.from && e.to === other.to && !!e.closed === !!other.closed &&
+      e.km === other.km && e.minutes === other.minutes && e.severity === other.severity &&
+      e.blockedClass === other.blockedClass && e.requiresClassRule === other.requiresClassRule
+  })
+}
+
 export const snapshotEdge = z.object({
   from: vertex, to: vertex, access: z.boolean().nullable(),
   weight: measure.nullable(), complete: z.boolean(),

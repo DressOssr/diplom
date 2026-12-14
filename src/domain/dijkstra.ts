@@ -1,4 +1,10 @@
 type Arc = { from: string; to: string }
+export type SearchStep = {
+  vertex: string
+  distance: number
+  labelsAfter: Partial<Record<string, number>>
+  updates: { edge: string; old: number | null; value: number }[]
+}
 type Entry = { node: string; cost: number; rank: number }
 
 // One entry per pending vertex. The original edge order breaks equal-cost ties.
@@ -52,7 +58,7 @@ class MinQueue {
 }
 
 // Nonnegative costs only. Count visits inside relaxation, excluding adjacency setup.
-export function shortestPath<T extends Arc>(edges: readonly T[], costOf: (edge: T) => number) {
+export function shortestPath<T extends Arc>(edges: readonly T[], costOf: (edge: T) => number, trace?: SearchStep[]) {
   const adjacency = new Map<string, T[]>()
   const rank = new Map<string, number>()
   for (const edge of edges) {
@@ -67,7 +73,10 @@ export function shortestPath<T extends Arc>(edges: readonly T[], costOf: (edge: 
   pending.improve({ node: 'A', cost: 0, rank: rank.get('A') ?? 0 })
   let inspections = 0
   for (let item = pending.pop(); item; item = pending.pop()) {
+    // Allocate snapshots only when the caller requests a walkthrough.
+    const updates: SearchStep['updates'] | undefined = trace ? [] : undefined
     if (item.node === 'E') {
+      trace?.push({ vertex: item.node, distance: item.cost, labelsAfter: Object.fromEntries(best), updates: [] })
       const path: T[] = []
       for (let at = 'E'; at !== 'A';) {
         const edge = previous.get(at)!
@@ -79,11 +88,14 @@ export function shortestPath<T extends Arc>(edges: readonly T[], costOf: (edge: 
     for (const edge of adjacency.get(item.node) ?? []) {
       inspections++
       const cost = item.cost + costOf(edge)
-      if (cost >= (best.get(edge.to) ?? Infinity)) continue
+      const old = best.get(edge.to)
+      if (cost >= (old ?? Infinity)) continue
+      updates?.push({ edge: edge.from + edge.to, old: old ?? null, value: cost })
       best.set(edge.to, cost)
       previous.set(edge.to, edge)
       pending.improve({ node: edge.to, cost, rank: rank.get(edge.to)! })
     }
+    if (updates) trace?.push({ vertex: item.node, distance: item.cost, labelsAfter: Object.fromEntries(best), updates })
   }
   return { path: null, inspections }
 }

@@ -8,6 +8,7 @@ import { Breakdown, Dialog, Editor, Guide } from './ui/Dialogs.tsx'
 import { Journal } from './ui/Journal.tsx'
 import { Planner, type Entry } from './ui/Planner.tsx'
 import './styles.css'
+import './explore.css'
 
 const example: Entry = { draft: { cargoId: 'F-01', volume: '100', packaging: 'Каністри' }, network: graph, mode: 'example' }
 function openCard(card: Card): Entry {
@@ -21,6 +22,7 @@ function App() {
   const [history, setHistory] = useState(readJournal)
   const [entry, setEntry] = useState<Entry>(() => history.records.length ? openCard(history.records[0]) : example)
   const [journal, setJournal] = useState(false)
+  const [session, setSession] = useState(0)
   const [popup, setPopup] = useState<'help' | 'network' | Route | null>(null)
   const [error, setError] = useState('')
   const close = () => setPopup(null)
@@ -34,6 +36,7 @@ function App() {
   }, [])
 
   function show(next: Entry) {
+    setSession(s => s + 1)
     setError('')
     setEntry(next)
     setJournal(false)
@@ -93,7 +96,7 @@ function App() {
       {history.warning && <p className="warning" role="alert">{history.warning}</p>}
       {journal
         ? <Journal records={history.records} open={card => show(openCard(card))}/>
-        : <Planner entry={entry} update={change} save={save} error={error}
+        : <Planner key={session} entry={entry} update={change} save={save} error={error}
             editGraph={() => setPopup('network')} details={setPopup}/>}
     </main>
     <footer className="wrap row">

@@ -2,16 +2,17 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { RotateCcw, X } from 'lucide-react'
 import { evaluate, graph, type Route, type Segment } from '../domain/routing.ts'
 import { number } from './Network.tsx'
+import { segmentState, withState } from '../domain/explore.ts'
 import notices from '../../THIRD_PARTY_NOTICES.txt?raw'
 
-export function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+export function Dialog({ title, children, close, wide }: { title: string; children: ReactNode; close: () => void; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const element = ref.current!
     element.showModal()
     return () => element.close()
   }, [])
-  return <dialog ref={ref} aria-labelledby="modal-title" onCancel={close}
+  return <dialog className={wide ? 'wide' : undefined} ref={ref} aria-labelledby="modal-title" onCancel={close}
     onClick={e => { if (e.target === e.currentTarget) close() }}>
     <div className="dialog-content">
       <div className="row">
@@ -26,8 +27,7 @@ export function Dialog({ title, children, close }: { title: string; children: Re
 function editRows(network: readonly Segment[]) {
   return network.map((edge, i) => ({
     edge,
-    status: edge.closed ? 'closed' : edge.severity == null ? 'unknown' :
-      edge.requiresClassRule && !edge.blockedClass ? 'permission' : 'open',
+    status: segmentState(edge),
     severity: String(edge.severity ?? graph[i].severity),
   }))
 }
@@ -40,11 +40,8 @@ export function Editor({ network, archived, apply }: {
     setRows(data => data.map((r, i) => i === index ? { ...r, ...patch } : r))
   return <form onSubmit={event => {
     event.preventDefault()
-    const result = rows.map(({ edge, severity, status }, i) => {
-      const next = { ...edge, closed: status === 'closed', severity: status === 'unknown' ? null : Number(severity) }
-      if (edge.requiresClassRule) next.blockedClass = status === 'permission' ? null : edge.blockedClass ?? graph[i].blockedClass
-      return next
-    })
+    const result = rows.map(({ edge, severity, status }) =>
+      withState({ ...edge, severity: severity === '' ? edge.severity : Number(severity) }, status))
     apply(result)
   }}>
     <p className="intro">{archived && 'Архівна картка залишиться без змін. Нова заявка почнеться з G1. '}
@@ -100,10 +97,13 @@ export function Guide() {
   return <div className="details">
     <h3>Дві контрольні заявки</h3>
     <p>Для фарби Ф-01 класу 3 проїзд B–E виключено. У базовій мережі алгоритм обирає A → C → D → E з оцінкою 8. Для очищувача О-02 класу 8 доступний шлях A → B → E з оцінкою 4.</p>
+    <h3>Покроковий пошук</h3>
+    <p>Натисніть «Кроки Дейкстри». Програвач показує найменшу відому суму ваг від A до кожної вершини. Знак ∞ означає, що шлях до вершини ще не знайдено. Щоб перейти до певного кроку, виберіть його літеру.</p>
     <h3>Як перевірити об’їзд</h3>
-    <p>Оберіть фарбу й відкрийте «Стан мережі». Змініть наслідки C–D з 3 на 30. Оцінка старого шляху зросте до 21,5. Тепер шлях A → B → D → E з оцінкою 9 має найменшу суму ваг.</p>
+    <p>Оберіть фарбу на базовій G1. Натисніть на вагу C–D та пересуньте повзунок наслідків з 3 на 30. Оцінка старого шляху зросте до 21,5. Тепер шлях A → B → D → E з оцінкою 9 має найменшу суму ваг.</p>
+    <p>Кнопки сценаріїв змінюють стан мережі для поточної заявки. «Об’їзд» закриває B–E та D–E. «Брак даних» закриває A–B і прибирає оцінку наслідків A–C. «Розрив мережі» закриває обидва виїзди з A. «Базова G1» скидає зміни.</p>
     <h3>Як читати схему</h3>
-    <p>Стрілки показують напрямок руху, числа на них позначають вагу. Знак питання означає брак даних. Закриті ділянки зникають зі схеми. Об’єм і пакування описують партію та не впливають на допуск у G1.</p>
+    <p>Стрілки показують напрямок руху, числа на них позначають вагу. Знак питання означає, що обчислити вагу поки неможливо. Щоб відкрити закриту ділянку, натисніть на позначку × і змініть її стан. Об’єм і пакування описують партію та не впливають на допуск у G1.</p>
     <h3>Де зберігаються заявки</h3>
     <p>Журнал доступний за тією самою адресою у цьому профілі браузера. Зміни збереженої картки створюють копію. Очищення даних браузера може видалити журнал.</p>
     <p>Усі приклади навчальні. Модель не призначена для планування реальних рейсів.</p>

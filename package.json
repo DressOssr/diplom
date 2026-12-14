@@ -1,6 +1,6 @@
 {
   "name": "dangerous-goods-routing",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Диспетчерська для навчального моделювання маршрутів на графі G1",
   "private": true,
   "type": "module",

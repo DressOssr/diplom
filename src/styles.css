@@ -144,7 +144,7 @@ input::-webkit-calendar-picker-indicator { opacity: 0 }
   border-block: 1px solid #e3eaec; padding: 7px 12px 15px;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
-#network { display: block; width: 100%; max-height: 262px; overflow: visible }
+.network-svg { display: block; width: 100%; max-height: 262px; overflow: visible }
 .legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 26px; padding-top: 3px }
 .legend span { font-size: 12px; font-weight: 660; color: #51646f; gap: 7px }
 .line { display: inline-block; width: 22px; border-top: 2px solid #91a4b4 }
